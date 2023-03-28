@@ -121,3 +121,8 @@ if (fs.existsSync('./Files/deleteme.txt')) {
   });
 }
 ```
+
+## Streams and Buffers
+
+
+
