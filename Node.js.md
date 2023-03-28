@@ -58,7 +58,13 @@ console.log(thePeople);
 console.log(ages);
 ```
 
+## Filesystem
+
+Can use the fs global module to provide functions to help with accessing and modifying the filesystem
+
+```
 const fs = require('fs');
+```
 
 Read file
 
@@ -70,13 +76,6 @@ fs.readFile('./Files/blog1.txt', (error, data) => {
 
   console.log(data.toString());
 });
-```
-## Filesystem
-
-Can use the fs global module to provide functions to help with accessing and modifying the filesystem
-
-```
-const fs = require('fs');
 ```
 
 Writing files
