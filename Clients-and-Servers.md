@@ -79,3 +79,64 @@ fs.readFile('./Views/index.html', (err, data) => {
   });
 ```
 
+## Server side routing
+Can setup simple routing on the server
+
+```
+let path = './Views/';
+
+switch(request.url) {
+  case '/': 
+    path += 'index.html';
+    break;
+    
+  case '/about':
+    path += 'about.html';
+    break;
+
+  default: 
+    path += '404.html';
+    break;
+  }
+
+  fs.readFile(path, (err, data) => {
+    if (err) {
+      console.log(err);
+      response.end();
+      
+    } else {
+      response.end(data);
+    }
+```
+
+## Some Status Codes
+* 200 - OK
+* 301 - Resource moved
+* 404 - Not found
+* 500 - Internal server error
+
+Some range of codes
+* 100 - informational responses
+* 200 - success codes
+* 300 - codes for redirects
+* 400 - user or client error codes
+* 500 - server error codes
+
+To set the status code
+
+`response.statusCode = 404;`
+
+## Redirects
+
+You can setup a response so if a url is put in, it can redirect to another url e.g. if you had changed a url and people still used the old one.
+Need to set the statusCode to 301 and set the header Location to redirect to another path/url.
+
+```
+case '/about-me':
+        
+        response.statusCode = 301;
+        response.setHeader('Location', '/about');
+        response.end();
+        break;  
+```
+
