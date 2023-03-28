@@ -124,5 +124,26 @@ if (fs.existsSync('./Files/deleteme.txt')) {
 
 ## Streams and Buffers
 
+Can stream data from a data source, so it is a continuose stream of data, divided in to buffers
 
+Can both read from a stream and write to a stream, can also directly pipe from a read stream to a write stream
+
+```
+const fs = require('fs');
+
+const readStream = fs.createReadStream('./StreamFiles/blog3.txt', {encoding: 'utf-8'});
+const writeStream = fs.createWriteStream('./StreamFiles/blog4.txt');
+
+readStream.on('data', (chunk) => {
+
+  console.log('-----------------NEW CHUNCK-------------------------------------');
+  console.log(chunk);
+
+  writeStream.write('\n =============================== SAVED CHUNCK =============================');
+  writeStream.write(chunk);
+});
+
+// Piping
+readStream.pipe(writeStream);
+```
 
