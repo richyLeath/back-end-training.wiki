@@ -38,6 +38,15 @@ module.exports = {
   ages};
 ```
 
+Can also access built in modules such as os, which provides info on the operating system.
+
+```
+const os = require('os');
+console.log(os.homedir(), os.hostname(), os.platform());
+```
+
+
+
 Use _require('path to file');_
 
 **people-user.js**
@@ -47,4 +56,69 @@ const {people : thePeople,
 
 console.log(thePeople);
 console.log(ages);
+```
+
+const fs = require('fs');
+
+Read file
+
+```
+fs.readFile('./Files/blog1.txt', (error, data) => {
+  if (error) {
+    console.log(err);
+  }
+
+  console.log(data.toString());
+});
+```
+## Filesystem
+
+Can use the fs global module to provide functions to help with accessing and modifying the filesystem
+
+```
+const fs = require('fs');
+```
+
+Writing files
+
+```
+fs.writeFile('./Files/blog2.txt', 'Alright there boss', () => {
+  console.log('file was written');
+});
+```
+
+Directories
+
+```
+if (!fs.existsSync('./assets')) {
+  fs.mkdir('./assets', (err) => {
+    if (err) {
+      console.log(err);
+    }
+
+    console.log('folder created');
+  });
+} else {
+  fs.rmdir('./assets', (err) => {
+    if (err) {
+      console.log(err);
+    }
+
+    console.log('folder deleted');
+  });
+}
+```
+
+Deleting files
+
+```
+if (fs.existsSync('./Files/deleteme.txt')) {
+  fs.unlink('./Files/deleteme.txt', (err) => {
+    if (err) {
+      console.log(err);
+    }
+
+    console.log('Deleted item');
+  });
+}
 ```
