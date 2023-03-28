@@ -4,7 +4,7 @@ The localhost is like a domain name on the computer but has the following specif
 * Has ip address: 127.0.0.1
 * This always references the host computer
 
-# Port numbers
+## Port numbers
 Like doors to a computer
 Common one for local web development is 3000
 * Use: localhost:3000
@@ -31,3 +31,51 @@ server.listen(3000, 'localhost', () => {
   console.log('Listening for requests on port 3000.');
 });
 ```
+
+## The request object
+The request object contains lots of information regarding the request.
+* The method of the request e.g. GET PUT
+* The url (this is the path after the IPADDRESS:PORT) e.g. localhost:3000_/about_
+
+## The response object
+
+To send back a response to client making the request
+
+Set header content type
+
+```
+response.setHeader('Content-Type', 'text/html');
+```
+
+Put the data in the response e.g. html
+
+```
+response.write('<p>Hi there guys</p>');
+response.write('<p>Hi again, surprised you are still here </p>');
+```
+
+End the response to send back the data.
+
+```
+response.end();
+```
+
+Can also send full html pages back
+
+
+```
+const fs   = require('fs');
+
+fs.readFile('./Views/index.html', (err, data) => {
+    if (err) {
+      console.log(err);
+      response.end();
+      
+    } else {
+
+      // can pass data directly in the end method if only one thing to pass
+      response.end(data);
+    }  
+  });
+```
+
