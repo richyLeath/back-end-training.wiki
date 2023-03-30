@@ -46,11 +46,14 @@ app.get('/about-us', (req, res) => {
 ```
 
 And to return an error page if they try to access a path that hasn't been setup for
+
 Note: This needs to be at the end because the handling of requests occurs in order e.g. look for /, look for /about, look for /about-us. If all the know paths are handled, the 404 error can be placed last as a catch all.
+
+Need to explicitly add on setting the status e.g. status(404)
 
 ```
 // 404 page
 app.use((req, res) => {
-  res.sendFile('./Views/404.html', { root: __dirname });
+  res.status(404).sendFile('./Views/404.html', { root: __dirname });
 });
 ```
