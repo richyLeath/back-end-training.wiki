@@ -12,8 +12,8 @@ node app.js
 * Do the initial install of files required (Can just accept defaults when asked) **npm init**
 * Run **tsc --init** to setup the typescript side of things.
 * Update the tsconfig.json file
-** can set the target e.g. es2018
-** "moduleResolution" : "node"
+  * can set the target e.g. es2018
+  * "moduleResolution" : "node"
 * Install the dependencies: **npm install --save express body-parser**
 * Install nodemon to avoid having to restart node after each changed: npm install --save-dev nodemon
 
