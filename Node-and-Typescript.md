@@ -15,7 +15,8 @@ node app.js
   * can set the target e.g. es2018
   * "moduleResolution" : "node"
 * Install the dependencies: **npm install --save express body-parser**
-* Install nodemon to avoid having to restart node after each changed: npm install --save-dev nodemon
+* Install nodemon to avoid having to restart node after each changed: **npm install --save-dev nodemon**
+* Intall node types that are required for typescript with node: **npm install --save-dev @types/node**
 
 
 
